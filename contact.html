@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Feedback — ArchWeft · 织构</title>
+  <meta
+    name="description"
+    content="Send feature requests, bug reports, or questions to the ArchWeft · 织构 team."
+  />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="backdrop-dots" aria-hidden="true"></div>
+  <div class="aurora-layer" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <span class="brand-icon-wrap">
+          <img class="brand-icon" id="nav-brand-icon" src="./assets/icon.png" alt="ArchWeft" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ArchWeft</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-cn">织构</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-anchor" href="./" data-ct-i18n="navHome">Home</a>
+        <a class="nav-anchor" href="./#bento" data-ct-i18n="navFeatures">Features</a>
+        <a class="nav-anchor" href="./demo/?entry=canvas" id="nav-demo-link" target="_blank" rel="noopener noreferrer" data-ct-i18n="navDemo">Live Demo</a>
+        <a class="nav-anchor" href="./docs.html" data-ct-i18n="navDocs">Docs</a>
+        <a class="nav-anchor" href="./contact.html" style="color: var(--sky); font-weight: 600;" data-ct-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          class="version-pill"
+          id="nav-version-pill"
+          href="https://github.com/clover-us/arch-workbench/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          v0.20.1
+        </a>
+
+        <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle Dark / Light Theme">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="theme-icon-moon" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="zh" type="button">中文</button>
+        </div>
+
+        <a class="nav-cta" href="./#download" data-ct-i18n="navCta">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" style="padding-top: 56px;">
+      <div class="sec-head">
+        <div class="sec-kicker" data-ct-i18n="ctEyebrow">Community &amp; Feedback</div>
+        <h1 class="sec-title" style="font-size: clamp(2rem, 4vw, 2.9rem);" data-ct-i18n="ctTitle">
+          Questions, ideas, or bug reports? Let us know
+        </h1>
+        <p class="sec-lead" data-ct-i18n="ctLead">
+          Every feature request and real-world architecture pain point shapes ArchWeft. Submit a structured message directly to GitHub Issues in one click, or browse our documentation.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <a class="contact-card" href="./docs.html">
+            <div>
+              <span class="bento-tag" style="margin-bottom: 10px;">DOCS</span>
+              <h3 data-ct-i18n="ctDocsTitle">Documentation &amp; Quick Start</h3>
+              <p data-ct-i18n="ctDocsDesc">
+                Read the complete guide for .arch/ YAML isolation, Prisma &amp; Mermaid migration, shortcuts, MCP Server setup, and CI PR gates.
+              </p>
+            </div>
+            <span class="contact-card-link" data-ct-i18n="ctDocsLink">Read Docs →</span>
+          </a>
+
+          <a class="contact-card" href="https://github.com/clover-us/arch-workbench/issues" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="bento-tag violet" style="margin-bottom: 10px;">GITHUB ISSUES</span>
+              <h3 data-ct-i18n="ctIssuesTitle">Issue Tracker &amp; Roadmap</h3>
+              <p data-ct-i18n="ctIssuesDesc">
+                Report bugs, vote on upcoming capabilities, or share how your team uses ArchWeft with Claude Code, Cursor, and Antigravity.
+              </p>
+            </div>
+            <span class="contact-card-link" data-ct-i18n="ctIssuesLink">Open GitHub Issues →</span>
+          </a>
+
+          <a class="contact-card" href="https://github.com/archweft" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="bento-tag emerald" style="margin-bottom: 10px;">ORGANIZATION</span>
+              <h3 data-ct-i18n="ctOrgTitle">ArchWeft on GitHub</h3>
+              <p data-ct-i18n="ctOrgDesc">
+                Follow the ArchWeft organization for releases, desktop installers, MCP/CLI tooling, and open-source ecosystem updates.
+              </p>
+            </div>
+            <span class="contact-card-link" data-ct-i18n="ctOrgLink">Visit github.com/archweft →</span>
+          </a>
+        </div>
+
+        <form class="feedback-form-card" id="feedback-form">
+          <div>
+            <div class="fb-field" style="margin-bottom: 14px;">
+              <label data-ct-i18n="fbTypeLabel">Feedback Type</label>
+              <div class="fb-types" role="group" aria-label="Feedback category">
+                <button class="fb-type-btn active" type="button" data-fb-type="feature" data-ct-i18n="fbTypeFeature">Feature Request</button>
+                <button class="fb-type-btn" type="button" data-fb-type="bug" data-ct-i18n="fbTypeBug">Bug Report</button>
+                <button class="fb-type-btn" type="button" data-fb-type="question" data-ct-i18n="fbTypeQuestion">Question / Contact</button>
+              </div>
+            </div>
+
+            <div class="fb-field" style="margin-bottom: 12px;">
+              <label for="fb-title" data-ct-i18n="fbTitleLabel">Subject</label>
+              <input
+                class="fb-input"
+                id="fb-title"
+                type="text"
+                required
+                data-ct-placeholder="fbTitlePh"
+                placeholder="e.g. Support Drizzle ORM schema import"
+              />
+            </div>
+
+            <div class="fb-field" style="margin-bottom: 12px;">
+              <label for="fb-body" data-ct-i18n="fbBodyLabel">Details</label>
+              <textarea
+                class="fb-textarea"
+                id="fb-body"
+                required
+                data-ct-placeholder="fbBodyPh"
+                placeholder="Describe your use case, expected behavior, or question..."
+              ></textarea>
+            </div>
+
+            <div class="fb-field">
+              <label for="fb-contact" data-ct-i18n="fbContactLabel">Your GitHub / Email (optional)</label>
+              <input
+                class="fb-input"
+                id="fb-contact"
+                type="text"
+                data-ct-placeholder="fbContactPh"
+                placeholder="@handle or name@example.com"
+              />
+            </div>
+          </div>
+
+          <div class="fb-actions">
+            <span class="fb-hint" data-ct-i18n="fbHint">Opens a pre-filled GitHub Issue in a new tab</span>
+            <div class="fb-btn-group">
+              <button class="copy-btn" id="fb-copy-md" type="button" data-ct-i18n="fbCopyMd">Copy Markdown</button>
+              <button class="btn btn-primary" type="submit" style="padding: 9px 18px; font-size: 0.85rem;" data-ct-i18n="fbSubmit">
+                Submit via GitHub →
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img class="footer-icon" id="footer-brand-icon" src="./assets/icon.png" alt="ArchWeft" />
+        <div>
+          <div class="footer-title">© <span id="year">2026</span> ArchWeft · 织构</div>
+          <div class="footer-sub" data-ct-i18n="footerTagline">
+            Structure as warp, views as weft — local-first architecture woven into Git.
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="./" data-ct-i18n="navHome">Home</a>
+        <a href="./demo/?entry=canvas" id="footer-demo-link" target="_blank" rel="noopener noreferrer" data-ct-i18n="navDemo">Live Demo</a>
+        <a href="./docs.html" data-ct-i18n="navDocs">Docs</a>
+        <a href="https://github.com/archweft" target="_blank" rel="noopener noreferrer">GitHub Org</a>
+        <a href="https://github.com/clover-us/arch-workbench" target="_blank" rel="noopener noreferrer" data-ct-i18n="footerProductRepo">Product Repo</a>
+        <a href="https://github.com/clover-us/arch-workbench/releases" target="_blank" rel="noopener noreferrer" data-ct-i18n="footerReleases">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docs — ArchWeft · 织构</title>
+  <meta
+    name="description"
+    content="ArchWeft · 织构 Documentation: Quick start, .arch/ Model/View isolation, Prisma & Mermaid cold start, keyboard shortcuts, 31-tool MCP Server, and CI PR gates."
+  />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="backdrop-dots" aria-hidden="true"></div>
+  <div class="aurora-layer" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <span class="brand-icon-wrap">
+          <img class="brand-icon" id="nav-brand-icon" src="./assets/icon.png" alt="ArchWeft" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ArchWeft</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-cn">织构</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-anchor" href="./" data-doc-i18n="navHome">Home</a>
+        <a class="nav-anchor" href="./#bento" data-doc-i18n="navFeatures">Features</a>
+        <a class="nav-anchor" href="./demo/?entry=canvas" target="_blank" rel="noopener noreferrer" data-doc-i18n="navDemo">Live Demo</a>
+        <a class="nav-anchor" href="./docs.html" style="color: var(--sky); font-weight: 600;" data-doc-i18n="navDocs">Docs</a>
+        <a class="nav-anchor" href="./contact.html" data-doc-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          class="version-pill"
+          id="nav-version-pill"
+          href="https://github.com/clover-us/arch-workbench/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          v0.20.1
+        </a>
+
+        <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle Dark / Light Theme">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="theme-icon-moon" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="zh" type="button">中文</button>
+        </div>
+
+        <a class="nav-cta" href="./#download" data-doc-i18n="navCta">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="docs-shell">
+      <aside class="docs-sidebar" aria-label="Documentation table of contents">
+        <div class="docs-sidebar-title" data-doc-i18n="tocTitle">Documentation</div>
+        <nav class="docs-nav">
+          <a class="docs-nav-link active" href="#quick-start" data-doc-i18n="toc1">1. Quick Start</a>
+          <a class="docs-nav-link" href="#workspace-layout" data-doc-i18n="toc2">2. .arch/ Layout &amp; Isolation</a>
+          <a class="docs-nav-link" href="#cold-start" data-doc-i18n="toc3">3. Cold Start &amp; Migration</a>
+          <a class="docs-nav-link" href="#shortcuts" data-doc-i18n="toc4">4. Canvas &amp; Shortcuts</a>
+          <a class="docs-nav-link" href="#mcp-server" data-doc-i18n="toc5">5. AI &amp; MCP Server</a>
+          <a class="docs-nav-link" href="#cli-ci" data-doc-i18n="toc6">6. CLI &amp; CI PR Gate</a>
+        </nav>
+      </aside>
+
+      <article class="docs-main">
+        <div class="docs-hero">
+          <div class="sec-kicker" data-doc-i18n="heroKicker">ArchWeft · 织构 User Guide</div>
+          <h1 data-doc-i18n="heroTitle">Documentation</h1>
+          <p data-doc-i18n="heroLead">
+            Everything you need to install ArchWeft, weave deterministic .arch/ architecture files into Git, migrate existing repos, and connect Claude Code, Cursor, or Antigravity via MCP.
+          </p>
+        </div>
+
+        <!-- 1. Quick Start -->
+        <section class="doc-section" id="quick-start">
+          <h2 data-doc-i18n="s1Title">1. Quick Start</h2>
+          <p data-doc-i18n="s1Intro">
+            ArchWeft runs completely local-first with zero cloud account required. Download the desktop installer for Windows, macOS, or Linux from GitHub Releases and open any code repository directly.
+          </p>
+          <ul class="doc-list">
+            <li data-doc-i18n-html="s1Li1"><strong>Open an existing code repo:</strong> Click <code>Open Local Repo</code> on Projects Home. If the directory has no <code>.arch/</code> folder yet, ArchWeft asks for explicit confirmation before creating a clean skeleton.</li>
+            <li data-doc-i18n-html="s1Li2"><strong>Create in Default Workspace:</strong> New local projects save automatically into your Default Workspace Root (<code>Documents/ArchWeft</code> for new setups, configurable under Settings → Workspace &amp; Storage).</li>
+            <li data-doc-i18n-html="s1Li3"><strong>Import existing assets directly:</strong> Click <code>Import Assets</code> on Projects Home to generate a live architecture or ER project immediately from Prisma Schema, Mermaid, Docker Compose, SQL DDL, or OpenAPI / Protobuf.</li>
+          </ul>
+          <div class="doc-callout" data-doc-i18n-html="s1Callout">
+            <strong>Tip:</strong> All desktop changes write atomically (<code>tmp → sync_all → rename</code>) with SHA-256 self-echo suppression and 150ms bidirectional hot reload, so you can edit YAML in your code editor and drag cards on canvas simultaneously.
+          </div>
+        </section>
+
+        <!-- 2. Workspace Layout -->
+        <section class="doc-section" id="workspace-layout">
+          <h2 data-doc-i18n="s2Title">2. .arch/ Layout &amp; Model / View Physical Isolation</h2>
+          <p data-doc-i18n="s2Intro">
+            ArchWeft enforces strict physical separation between semantic architecture truth (Warp) and visual canvas layouts (Weft). Every YAML file uses UTF-8 LF, 2-space indentation, ASCII-sorted map keys, and rounded coordinates so Git diffs stay clean and idempotent.
+          </p>
+          <div class="doc-code-card">
+            <div class="doc-code-bar">
+              <span>.arch/ workspace directory structure</span>
+              <button class="copy-btn" type="button" data-copy=".arch/
+├── config.yaml                 # Workspace metadata & preferences
+├── rules.yaml                  # Declarative architecture fitness rules
+├── sources.yaml                # Optional custom repo scan globs
+├── model/                      # WARP: Pure semantics (ZERO x/y/color/waypoints)
+│   ├── entities.yaml           # Domains, gateways, services, components, DB/cache/queue
+│   ├── schemas.yaml            # ER tables, Redis cache keys, MQ event schemas
+│   ├── relations.yaml          # Typed edges (sync, async, data_rw, foreign_key, depends)
+│   ├── flows.yaml              # Business & sequence flows with step order & branches
+│   ├── adrs.yaml               # First-class Architecture Decision Records
+│   └── overlays/               # Environment overlays (e.g. prod.yaml, staging.yaml)
+├── views/                      # WEFT: Pure layout (ZERO name/tech/members/protocol)
+│   ├── view_l1_system.view.yaml
+│   └── view_er_prisma.view.yaml
+└── staging/
+    └── candidates.yaml         # Confidence-scored scan candidates awaiting review" data-doc-i18n="copyBtn">Copy</button>
+            </div>
+            <pre><code>.arch/
+├── config.yaml                 # Workspace metadata &amp; preferences
+├── rules.yaml                  # Declarative architecture fitness rules
+├── sources.yaml                # Optional custom repo scan globs
+├── model/                      # WARP: Pure semantics (ZERO x/y/color/waypoints)
+│   ├── entities.yaml           # Domains, gateways, services, components, DB/cache/queue
+│   ├── schemas.yaml            # ER tables, Redis cache keys, MQ event schemas
+│   ├── relations.yaml          # Typed edges (sync, async, data_rw, foreign_key, depends)
+│   ├── flows.yaml              # Business &amp; sequence flows with step order &amp; branches
+│   ├── adrs.yaml               # First-class Architecture Decision Records
+│   └── overlays/               # Environment overlays (e.g. prod.yaml, staging.yaml)
+├── views/                      # WEFT: Pure layout (ZERO name/tech/members/protocol)
+│   ├── view_l1_system.view.yaml
+│   └── view_er_prisma.view.yaml
+└── staging/
+    └── candidates.yaml         # Confidence-scored scan candidates awaiting review</code></pre>
+          </div>
+          <ul class="doc-list">
+            <li data-doc-i18n-html="s2Rule1">Editing an entity's <code>name</code>, <code>tech</code>, <code>spec</code>, or table columns dirties <strong>only</strong> <code>model/*.yaml</code>.</li>
+            <li data-doc-i18n-html="s2Rule2">Dragging nodes, adjusting orthogonal waypoints, or running Auto Layout dirties <strong>only</strong> the active <code>views/*.view.yaml</code>.</li>
+            <li data-doc-i18n-html="s2Rule3">Panning and zooming the canvas are transient viewport actions and <strong>never</strong> trigger disk writes or Git diffs.</li>
+          </ul>
+        </section>
+
+        <!-- 3. Cold Start & Migration -->
+        <section class="doc-section" id="cold-start">
+          <h2 data-doc-i18n="s3Title">3. Cold Start, Repo Scanning &amp; Migration</h2>
+          <p data-doc-i18n="s3Intro">
+            Bootstrap an architecture map from your existing repository without manual redrawing. Auto-discovered candidates land in <code>.arch/staging/candidates.yaml</code> with <code>high</code> / <code>medium</code> / <code>low</code> confidence so your formal model stays clean until reviewed.
+          </p>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th data-doc-i18n="tSource">Source Asset</th>
+                  <th data-doc-i18n="tFiles">Supported Files</th>
+                  <th data-doc-i18n="tBehavior">What ArchWeft Extracts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prisma Schema</strong></td>
+                  <td><code>*.prisma</code></td>
+                  <td data-doc-i18n="csRowPrisma">Models, enums, @id/@unique/@map/@@map columns, and @relation foreign keys. Re-imports preserve existing table Entity.id and ER coordinates.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mermaid</strong></td>
+                  <td><code>.mmd</code>, <code>.mermaid</code>, <code>.md</code></td>
+                  <td data-doc-i18n="csRowMermaid">Strips Markdown fences and migrates flowchart/graph (subgraphs → domains), erDiagram, and sequenceDiagram into live editable views.</td>
+                </tr>
+                <tr>
+                  <td><strong>Docker Compose &amp; K8s</strong></td>
+                  <td><code>docker-compose*.yml</code>, K8s YAML</td>
+                  <td data-doc-i18n="csRowK8s">Services, datastores, caches, queues, and env-var dependency edges into Staging candidates.</td>
+                </tr>
+                <tr>
+                  <td><strong>SQL DDL &amp; APIs</strong></td>
+                  <td><code>*.sql</code>, OpenAPI 3.x, <code>*.proto</code></td>
+                  <td data-doc-i18n="csRowSql">Bidirectional PostgreSQL CREATE TABLE sync plus endpoint &amp; Protobuf message field drift detection.</td>
+                </tr>
+                <tr>
+                  <td><strong>App Manifests</strong></td>
+                  <td><code>package.json</code>, <code>go.mod</code>, <code>pom.xml</code>, <code>pyproject.toml</code>, <code>requirements.txt</code></td>
+                  <td data-doc-i18n="csRowManifest">Infers backend frameworks and DB/cache/MQ drivers while strictly skipping pure frontend or tooling manifests.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. Canvas & Shortcuts -->
+        <section class="doc-section" id="shortcuts">
+          <h2 data-doc-i18n="s4Title">4. Canvas Modeling &amp; Keyboard Shortcuts</h2>
+          <p data-doc-i18n="s4Intro">
+            Single-click selects a node without cluttering the viewport; double-click opens the floating inspector. Global shortcuts automatically mute whenever focus is inside any text input or editor.
+          </p>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th data-doc-i18n="tShortcut">Shortcut</th>
+                  <th data-doc-i18n="tAction">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><kbd>Cmd/Ctrl + K</kbd></td><td data-doc-i18n="scK">Open global Command Palette (search entities, columns, flows, views, commands)</td></tr>
+                <tr><td><kbd>V</kbd> / <kbd>L</kbd> / <kbd>P</kbd></td><td data-doc-i18n="scTools">Switch interaction tool: Select (V) / Connect (L) / Freehand Sketch (P)</td></tr>
+                <tr><td><kbd>N</kbd></td><td data-doc-i18n="scN">Open quick create-node menu at canvas center</td></tr>
+                <tr><td><kbd>Tab</kbd></td><td data-doc-i18n="scTab">Spawn a connected downstream node from the selected entity</td></tr>
+                <tr><td><kbd>F2</kbd></td><td data-doc-i18n="scF2">Inline rename the selected node card</td></tr>
+                <tr><td><kbd>Shift + Drag</kbd></td><td data-doc-i18n="scShift">Marquee multi-select on blank canvas; axis + grid lock when dragging nodes</td></tr>
+                <tr><td><kbd>Cmd/Ctrl + D</kbd> / <kbd>G</kbd></td><td data-doc-i18n="scDG">Duplicate selected nodes (D) or wrap selected nodes in a VisualGroup (G)</td></tr>
+                <tr><td><kbd>Cmd/Ctrl + Z</kbd></td><td data-doc-i18n="scZ">Dual-track Model / View undo (Shift+Z or Cmd/Ctrl+Y to redo)</td></tr>
+                <tr><td><kbd>0</kbd> / <kbd>[</kbd> / <kbd>M</kbd> / <kbd>Z</kbd></td><td data-doc-i18n="scNav">Fit view (0), toggle Left Nav ([), toggle Minimap (M), toggle Zen Mode (Z)</td></tr>
+                <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td data-doc-i18n="scArrows">Step backward / forward in Flow Lens or Sequence view</td></tr>
+                <tr><td><kbd>Shift + X</kbd></td><td data-doc-i18n="scX">Toggle hidden Routing X-Ray overlay (obstacle inflation &amp; sparse visibility grid)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. AI & MCP Server -->
+        <section class="doc-section" id="mcp-server">
+          <h2 data-doc-i18n="s5Title">5. AI Collaboration &amp; Local MCP Server</h2>
+          <p data-doc-i18n="s5Intro">
+            ArchWeft includes a zero-dependency local MCP Server exposing 31 architecture tools, 4 built-in Prompts, and arch:// resources. Configure transports, individual tool toggles, and per-project permissions in Desktop → Settings → MCP Server.
+          </p>
+          <div class="doc-code-card">
+            <div class="doc-code-bar">
+              <span>Option A · Local stdio (Claude Code / Cursor / Windsurf)</span>
+              <button class="copy-btn" type="button" data-copy='{
+  "mcpServers": {
+    "archweft": {
+      "command": "node",
+      "args": ["/path/to/arch-mcp-server.mjs", "--hub"]
+    }
+  }
+}' data-doc-i18n="copyBtn">Copy</button>
+            </div>
+            <pre><code>{
+  "mcpServers": {
+    "archweft": {
+      "command": "node",
+      "args": ["/path/to/arch-mcp-server.mjs", "--hub"]
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="doc-code-card">
+            <div class="doc-code-bar">
+              <span>Option B · Loopback Streamable HTTP (127.0.0.1:38410/mcp)</span>
+              <button class="copy-btn" type="button" data-copy='{
+  "mcpServers": {
+    "archweft": {
+      "serverUrl": "http://127.0.0.1:38410/mcp",
+      "headers": {
+        "Authorization": "Bearer <your-local-token>"
+      }
+    }
+  }
+}' data-doc-i18n="copyBtn">Copy</button>
+            </div>
+            <pre><code>{
+  "mcpServers": {
+    "archweft": {
+      "serverUrl": "http://127.0.0.1:38410/mcp",
+      "headers": {
+        "Authorization": "Bearer &lt;your-local-token&gt;"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+          <div class="doc-callout" data-doc-i18n-html="s5Callout">
+            <strong>Security &amp; Zero Repo Pollution:</strong> Tool switches, project visibility, and permission levels (<code>read_only</code>, <code>safe_write</code>, <code>full_access</code>) are persisted in user-level <code>~/.arch-workbench/mcp-policy.json</code> with instant hot reload and local audit logs.
+          </div>
+        </section>
+
+        <!-- 6. CLI & CI PR Gate -->
+        <section class="doc-section" id="cli-ci">
+          <h2 data-doc-i18n="s6Title">6. Standalone CLI &amp; CI PR Gate</h2>
+          <p data-doc-i18n="s6Intro">
+            Download the single-file <code>arch-cli.mjs</code> (~1.0 MB, zero dependencies, Node.js 18+) from GitHub Releases to automate scanning, contract validation, semantic diffs, blast-radius reports, and RFC doc exports in CI.
+          </p>
+          <div class="doc-code-card">
+            <div class="doc-code-bar">
+              <span>Common CLI workflow commands</span>
+              <button class="copy-btn" type="button" data-copy="# Initialize .arch/ skeleton in current repository
+node arch-cli.mjs init .
+
+# Scan repo assets (K8s, Compose, Prisma, OpenAPI, Proto, SQL, Manifests)
+node arch-cli.mjs scan .
+node arch-cli.mjs review . --accept high
+
+# Strict validation + fitness rules + canvas readability lint
+node arch-cli.mjs validate . --strict --canvas-lint
+
+# Semantic architecture diff & drift gate for CI
+node arch-cli.mjs diff . --base origin/main --format markdown > arch-diff.md
+node arch-cli.mjs drift . --fail-on-drift
+
+# Pre-change brief, blast radius & RFC design doc bundle
+node arch-cli.mjs brief svc_order .
+node arch-cli.mjs impact svc_order .
+node arch-cli.mjs doc . -o ./arch-rfc" data-doc-i18n="copyBtn">Copy</button>
+            </div>
+            <pre><code># Initialize .arch/ skeleton in current repository
+node arch-cli.mjs init .
+
+# Scan repo assets (K8s, Compose, Prisma, OpenAPI, Proto, SQL, Manifests)
+node arch-cli.mjs scan .
+node arch-cli.mjs review . --accept high
+
+# Strict validation + fitness rules + canvas readability lint
+node arch-cli.mjs validate . --strict --canvas-lint
+
+# Semantic architecture diff &amp; drift gate for CI
+node arch-cli.mjs diff . --base origin/main --format markdown &gt; arch-diff.md
+node arch-cli.mjs drift . --fail-on-drift
+
+# Pre-change brief, blast radius &amp; RFC design doc bundle
+node arch-cli.mjs brief svc_order .
+node arch-cli.mjs impact svc_order .
+node arch-cli.mjs doc . -o ./arch-rfc</code></pre>
+          </div>
+          <div class="doc-callout" data-doc-i18n-html="s6NeedHelp">
+            Need help or want to request a new importer / rule type? <a href="./contact.html" style="color: var(--sky); font-weight: 600;">Leave us feedback →</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img class="footer-icon" id="footer-brand-icon" src="./assets/icon.png" alt="ArchWeft" />
+        <div>
+          <div class="footer-title">© <span id="year">2026</span> ArchWeft · 织构</div>
+          <div class="footer-sub" data-doc-i18n="footerTagline">
+            Structure as warp, views as weft — local-first architecture woven into Git.
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="./" data-doc-i18n="navHome">Home</a>
+        <a href="./contact.html" data-doc-i18n="navContact">Contact</a>
+        <a href="https://github.com/archweft" target="_blank" rel="noopener noreferrer">GitHub Org</a>
+        <a href="https://github.com/clover-us/arch-workbench" target="_blank" rel="noopener noreferrer" data-doc-i18n="footerProductRepo">Product Repo</a>
+        <a href="https://github.com/clover-us/arch-workbench/releases" target="_blank" rel="noopener noreferrer" data-doc-i18n="footerReleases">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./docs.js"></script>
+</body>
+</html>
