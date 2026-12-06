@@ -1,6 +1,7 @@
 (() => {
-  const RELEASES_API = 'https://api.github.com/repos/clover-us/arch-workbench/releases/latest';
-  const RELEASES_FALLBACK = 'https://github.com/clover-us/arch-workbench/releases/latest';
+  const RELEASES_API = 'https://api.github.com/repos/archweft/releases/releases/latest';
+  const RELEASES_FALLBACK = 'https://github.com/archweft/releases/releases/latest';
+  const DEMO_ORIGIN = 'https://demo.archweft.com';
 
   const copy = {
     en: {
@@ -61,7 +62,7 @@
       cap3Title: 'Declarative Fitness Rules in CI',
       cap3Desc: 'Block gateway-to-DB bypasses, require P0 owner/SLA metadata, forbid synchronous dependency cycles, and enforce rules on every PR.',
       dlTitle: 'Start weaving architecture into Git today',
-      dlLead: 'Download the lightweight native desktop IDE for Windows, macOS, or Linux — or grab the standalone 1 MB MCP Server & CLI bundles directly from GitHub Releases.',
+      dlLead: 'Free for personal use. Download the lightweight native desktop IDE for Windows, macOS, or Linux — or grab the standalone 1 MB MCP Server & CLI bundles.',
       dlWinDesc: 'Borderless modern installer (14.4 MB, bundles MCP Server & CLI), plus lightweight 5.5 MB MSI package.',
       dlWinSetup: 'Download Setup (.exe)',
       dlMacDesc: 'Native Tauri 2.0 desktop build with instant local repo hot reload & Git baseline diff.',
@@ -71,7 +72,7 @@
       cliBoxCli: 'Standalone Architecture CLI (1.0 MB · CI ready)',
       dlBundleBtn: 'Download',
       footerTagline: 'Structure as warp, views as weft — local-first architecture woven into Git.',
-      footerProductRepo: 'Product Repo',
+      footerIssues: 'Issues',
       footerReleases: 'Releases',
       ctEyebrow: 'Community & Feedback',
       ctTitle: 'Questions, ideas, or bug reports? Let us know',
@@ -82,9 +83,9 @@
       ctIssuesTitle: 'Issue Tracker & Roadmap',
       ctIssuesDesc: 'Report bugs, vote on upcoming capabilities, or share how your team uses ArchWeft with Claude Code, Cursor, and Antigravity.',
       ctIssuesLink: 'Open GitHub Issues →',
-      ctOrgTitle: 'ArchWeft on GitHub',
-      ctOrgDesc: 'Follow the ArchWeft organization for releases, desktop installers, MCP/CLI tooling, and open-source ecosystem updates.',
-      ctOrgLink: 'Visit github.com/archweft →',
+      ctOrgTitle: 'Downloads & Changelogs',
+      ctOrgDesc: 'Follow ArchWeft Releases for desktop installers, standalone MCP/CLI bundles, SHA-256 checksums, and version changelogs. Free for personal use.',
+      ctOrgLink: 'Browse Releases →',
       fbTypeLabel: 'Feedback Type',
       fbTypeFeature: 'Feature Request',
       fbTypeBug: 'Bug Report',
@@ -112,7 +113,7 @@
       subtagline: 'Architecture truth, woven into Git.',
       ctaPrimary: '下载 ArchWeft 桌面端',
       ctaDemo: '在线体验 Demo',
-      ctaSecondary: 'GitHub 开源仓库',
+      ctaSecondary: '下载中心',
       copyBtn: '复制',
       copiedBtn: '已复制',
       wbTabArch: 'L1/L2 系统拓扑',
@@ -157,7 +158,7 @@
       cap3Title: 'CI 声明式架构适应度规则门禁',
       cap3Desc: '禁止网关/外部系统直连 DB、强制 P0 服务声明 owner/sla、阻断服务层同步成环，在每次 PR 合并前自动把关。',
       dlTitle: '今天就把系统架构编织进你的 Git 仓库',
-      dlLead: '下载轻量全平台原生桌面客户端，或直接获取 1 MB 零依赖单文件 MCP Server 与 CLI 工具。',
+      dlLead: '个人用户免费使用。下载轻量全平台原生桌面客户端，或直接获取 1 MB 零依赖单文件 MCP Server 与 CLI 工具。',
       dlWinDesc: '无边框深黑曜石现代安装向导（14.4 MB，内置 MCP Server 与 CLI），同时提供 5.5 MB 轻量 MSI 安装包。',
       dlWinSetup: '下载安装程序 (.exe)',
       dlMacDesc: '原生 Tauri 2.0 桌面体验，内置本地目录双向热重载与 Git 基线集成。',
@@ -167,8 +168,8 @@
       cliBoxCli: '零依赖单文件架构 CLI（~1.0 MB · CI 就绪）',
       dlBundleBtn: '下载单文件',
       footerTagline: '经纬成构，让系统架构与代码共生。',
-      footerProductRepo: '产品代码仓',
-      footerReleases: '历史版本',
+      footerIssues: '问题反馈',
+      footerReleases: '版本下载',
       ctEyebrow: '社区与反馈',
       ctTitle: '有建议、疑问或 Bug 反馈？欢迎直接留言',
       ctLead: '每一条真实工程痛点都会直接推动 ArchWeft 演进。你可以直接填写下方表单一键生成预填好的 GitHub Issue，或查阅完整中文使用文档。',
@@ -431,7 +432,7 @@ require (
   };
 
   function buildDemoUrl(viewParam = '') {
-    return `./demo/?entry=canvas&lang=${currentLang}&theme=${currentTheme}${viewParam}`;
+    return `${DEMO_ORIGIN}/?entry=canvas&lang=${currentLang}&theme=${currentTheme}${viewParam}`;
   }
 
   function syncDemoLinks() {
@@ -691,7 +692,7 @@ require (
       labels: payload.label,
     });
     window.open(
-      `https://github.com/clover-us/arch-workbench/issues/new?${params.toString()}`,
+      `https://github.com/archweft/releases/issues/new?${params.toString()}`,
       '_blank',
       'noopener,noreferrer',
     );

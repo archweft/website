@@ -1,5 +1,6 @@
 (() => {
-  const RELEASES_API = 'https://api.github.com/repos/clover-us/arch-workbench/releases/latest';
+  const RELEASES_API = 'https://api.github.com/repos/archweft/releases/releases/latest';
+  const DEMO_ORIGIN = 'https://demo.archweft.com';
 
   const copy = {
     en: {
@@ -64,7 +65,7 @@
       s6Intro: 'Download the single-file arch-cli.mjs (~1.0 MB, zero dependencies, Node.js 18+) from GitHub Releases to automate scanning, contract validation, semantic diffs, blast-radius reports, and RFC doc exports in CI.',
       s6NeedHelp: 'Need help or want to request a new importer / rule type? <a href="./contact.html" style="color: var(--sky); font-weight: 600;">Leave us feedback →</a>',
       footerTagline: 'Structure as warp, views as weft — local-first architecture woven into Git.',
-      footerProductRepo: 'Product Repo',
+      footerIssues: 'Issues',
       footerReleases: 'Releases',
     },
     zh: {
@@ -129,13 +130,18 @@
       s6Intro: '从 GitHub Releases 获取约 1.0 MB 零依赖单文件 arch-cli.mjs（仅需 Node.js 18+），即可在本地终端或 GitHub Actions 中自动化执行资产扫描、架构契约校验、语义级 Diff 与 RFC 文档导出。',
       s6NeedHelp: '遇到问题，或希望支持新的导入格式与治理规则？<a href="./contact.html" style="color: var(--sky); font-weight: 600;">前往反馈联系页留言 →</a>',
       footerTagline: '经纬成构，让系统架构与代码共生。',
-      footerProductRepo: '产品代码仓',
-      footerReleases: '历史版本',
+      footerIssues: '问题反馈',
+      footerReleases: '版本下载',
     },
   };
 
   let currentLang = 'en';
   let currentTheme = 'dark';
+
+  function syncDemoLinks() {
+    const el = document.getElementById('nav-demo-link');
+    if (el) el.href = `${DEMO_ORIGIN}/?entry=canvas&lang=${currentLang}&theme=${currentTheme}`;
+  }
 
   function applyTheme(theme) {
     currentTheme = theme === 'light' ? 'light' : 'dark';
@@ -151,6 +157,7 @@
       sun.style.display = currentTheme === 'dark' ? 'block' : 'none';
       moon.style.display = currentTheme === 'light' ? 'block' : 'none';
     }
+    syncDemoLinks();
     try { localStorage.setItem('archweft-theme', currentTheme); } catch (_) {}
   }
 
@@ -171,6 +178,7 @@
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === currentLang);
     });
+    syncDemoLinks();
     try { localStorage.setItem('archweft-lang', currentLang); } catch (_) {}
   }
 

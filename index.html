@@ -14,11 +14,42 @@
     content="Structure as warp, views as weft — local-first architecture woven into Git. Lightweight Rust desktop IDE, deterministic .arch/ YAML, and 31-tool built-in MCP Server."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.archweft.com" />
-  <meta property="og:image" content="https://www.archweft.com/assets/icon.png" />
+  <meta property="og:site_name" content="ArchWeft · 织构" />
+  <meta property="og:url" content="https://www.archweft.com/" />
+  <meta property="og:image" content="https://www.archweft.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ArchWeft · 织构 — Local-first architecture workbench woven into Git" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ArchWeft · 织构 — Architecture truth, woven into Git." />
+  <meta
+    name="twitter:description"
+    content="Local-first architecture workbench with deterministic .arch/ YAML, custom SVG canvas, and a 31-tool built-in MCP Server."
+  />
+  <meta name="twitter:image" content="https://www.archweft.com/assets/og-card.png" />
+  <link rel="canonical" href="https://www.archweft.com/" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./assets/icon.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ArchWeft · 织构",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free for personal use"
+      },
+      "url": "https://www.archweft.com/",
+      "downloadUrl": "https://github.com/archweft/releases/releases/latest",
+      "softwareVersion": "1.0.0",
+      "description": "Structure as warp, views as weft — local-first architecture woven into Git. Deterministic .arch/ YAML, custom SVG canvas, and a 31-tool built-in MCP Server."
+    }
+  </script>
 </head>
 <body>
   <div class="backdrop-dots" aria-hidden="true"></div>
@@ -41,7 +72,7 @@
         <a class="nav-anchor" href="#bento" data-i18n="navFeatures">Features</a>
         <a class="nav-anchor" href="#coldstart" data-i18n="navColdStart">Cold Start</a>
         <a class="nav-anchor" href="#ai-mcp" data-i18n="navAiMcp">AI &amp; MCP</a>
-        <a class="nav-anchor" href="./demo/?entry=canvas" id="nav-demo-link" target="_blank" rel="noopener noreferrer" data-i18n="navDemo">Live Demo</a>
+        <a class="nav-anchor" href="https://demo.archweft.com/?entry=canvas" id="nav-demo-link" target="_blank" rel="noopener noreferrer" data-i18n="navDemo">Live Demo</a>
         <a class="nav-anchor" href="./docs.html" data-i18n="navDocs">Docs</a>
         <a class="nav-anchor" href="./contact.html" data-i18n="navContact">Contact</a>
       </nav>
@@ -50,12 +81,12 @@
         <a
           class="version-pill"
           id="nav-version-pill"
-          href="https://github.com/clover-us/arch-workbench/releases/latest"
+          href="https://github.com/archweft/releases/releases/latest"
           target="_blank"
           rel="noopener noreferrer"
           title="Latest GitHub Release"
         >
-          v0.20.1
+          v1.0.0
         </a>
 
         <button
@@ -108,7 +139,7 @@
           <span data-i18n="ctaPrimary">Download ArchWeft</span>
         </a>
 
-        <a class="btn btn-secondary" href="./demo/?entry=canvas" id="hero-demo-cta" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-secondary" href="https://demo.archweft.com/?entry=canvas" id="hero-demo-cta" target="_blank" rel="noopener noreferrer">
           <span class="live-dot" aria-hidden="true"></span>
           <span data-i18n="ctaDemo">Try Live Demo</span>
         </a>
@@ -141,7 +172,7 @@
                 <span class="live-dot" aria-hidden="true"></span>
                 <span id="toggle-live-demo-label" data-i18n="liveDemoEnter">Interactive Demo</span>
               </button>
-              <a class="live-control-btn ghost" id="fullscreen-demo-link" href="./demo/?entry=canvas" target="_blank" rel="noopener noreferrer" data-i18n="liveDemoFullscreen">
+              <a class="live-control-btn ghost" id="fullscreen-demo-link" href="https://demo.archweft.com/?entry=canvas" target="_blank" rel="noopener noreferrer" data-i18n="liveDemoFullscreen">
                 Fullscreen ↗
               </a>
             </div>
@@ -424,7 +455,7 @@
         <div class="sec-head center">
           <h2 class="sec-title" data-i18n="dlTitle">Start weaving architecture into Git today</h2>
           <p class="sec-lead" data-i18n="dlLead">
-            Download the lightweight native desktop IDE for Windows, macOS, or Linux — or grab the standalone 1 MB MCP Server &amp; CLI bundles directly from GitHub Releases.
+            Free for personal use. Download the lightweight native desktop IDE for Windows, macOS, or Linux — or grab the standalone 1 MB MCP Server &amp; CLI bundles.
           </p>
         </div>
 
@@ -440,10 +471,10 @@
               </p>
             </div>
             <div class="dl-btns">
-              <a class="dl-btn primary" id="dl-win-setup" href="https://github.com/clover-us/arch-workbench/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlWinSetup">
+              <a class="dl-btn primary" id="dl-win-setup" href="https://github.com/archweft/releases/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlWinSetup">
                 Download Setup (.exe)
               </a>
-              <a class="dl-btn" id="dl-win-msi" href="https://github.com/clover-us/arch-workbench/releases/latest" target="_blank" rel="noopener noreferrer">
+              <a class="dl-btn" id="dl-win-msi" href="https://github.com/archweft/releases/releases/latest" target="_blank" rel="noopener noreferrer">
                 .msi
               </a>
             </div>
@@ -460,10 +491,10 @@
               </p>
             </div>
             <div class="dl-btns">
-              <a class="dl-btn primary" id="dl-mac-arm" href="https://github.com/clover-us/arch-workbench/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlMacArm">
+              <a class="dl-btn primary" id="dl-mac-arm" href="https://github.com/archweft/releases/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlMacArm">
                 Apple Silicon (.dmg)
               </a>
-              <a class="dl-btn" id="dl-mac-intel" href="https://github.com/clover-us/arch-workbench/releases/latest" target="_blank" rel="noopener noreferrer">
+              <a class="dl-btn" id="dl-mac-intel" href="https://github.com/archweft/releases/releases/latest" target="_blank" rel="noopener noreferrer">
                 Intel
               </a>
             </div>
@@ -480,10 +511,10 @@
               </p>
             </div>
             <div class="dl-btns">
-              <a class="dl-btn primary" id="dl-linux-deb" href="https://github.com/clover-us/arch-workbench/releases/latest" target="_blank" rel="noopener noreferrer">
+              <a class="dl-btn primary" id="dl-linux-deb" href="https://github.com/archweft/releases/releases/latest" target="_blank" rel="noopener noreferrer">
                 .deb
               </a>
-              <a class="dl-btn" id="dl-linux-appimage" href="https://github.com/clover-us/arch-workbench/releases/latest" target="_blank" rel="noopener noreferrer">
+              <a class="dl-btn" id="dl-linux-appimage" href="https://github.com/archweft/releases/releases/latest" target="_blank" rel="noopener noreferrer">
                 AppImage
               </a>
             </div>
@@ -496,7 +527,7 @@
               <div class="cli-item-label" data-i18n="cliBoxMcp">Standalone MCP Server (1.0 MB · zero dependencies)</div>
               <code>node arch-mcp-server.mjs --hub</code>
             </div>
-            <a class="copy-btn" id="dl-mcp-bundle" href="https://github.com/clover-us/arch-workbench/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlBundleBtn" style="text-decoration:none">
+            <a class="copy-btn" id="dl-mcp-bundle" href="https://github.com/archweft/releases/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlBundleBtn" style="text-decoration:none">
               Download
             </a>
           </div>
@@ -505,7 +536,7 @@
               <div class="cli-item-label" data-i18n="cliBoxCli">Standalone Architecture CLI (1.0 MB · CI ready)</div>
               <code>node arch-cli.mjs scan . &amp;&amp; node arch-cli.mjs validate . --strict</code>
             </div>
-            <a class="copy-btn" id="dl-cli-bundle" href="https://github.com/clover-us/arch-workbench/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlBundleBtn" style="text-decoration:none">
+            <a class="copy-btn" id="dl-cli-bundle" href="https://github.com/archweft/releases/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlBundleBtn" style="text-decoration:none">
               Download
             </a>
           </div>
@@ -526,12 +557,11 @@
         </div>
       </div>
       <div class="footer-links">
-        <a href="./demo/?entry=canvas" id="footer-demo-link" target="_blank" rel="noopener noreferrer" data-i18n="navDemo">Live Demo</a>
+        <a href="https://demo.archweft.com/?entry=canvas" id="footer-demo-link" target="_blank" rel="noopener noreferrer" data-i18n="navDemo">Live Demo</a>
         <a href="./docs.html" data-i18n="navDocs">Docs</a>
         <a href="./contact.html" data-i18n="navContact">Contact</a>
-        <a href="https://github.com/archweft" target="_blank" rel="noopener noreferrer">GitHub Org</a>
-        <a href="https://github.com/clover-us/arch-workbench" target="_blank" rel="noopener noreferrer" data-i18n="footerProductRepo">Product Repo</a>
-        <a href="https://github.com/clover-us/arch-workbench/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Releases</a>
+        <a href="https://github.com/archweft/releases/issues" target="_blank" rel="noopener noreferrer" data-i18n="footerIssues">Issues</a>
+        <a href="https://github.com/archweft/releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Releases</a>
       </div>
     </div>
   </footer>

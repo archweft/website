@@ -1,5 +1,6 @@
 (() => {
-  const RELEASES_API = 'https://api.github.com/repos/clover-us/arch-workbench/releases/latest';
+  const RELEASES_API = 'https://api.github.com/repos/archweft/releases/releases/latest';
+  const DEMO_ORIGIN = 'https://demo.archweft.com';
 
   const copy = {
     en: {
@@ -19,9 +20,9 @@
       ctIssuesTitle: 'Issue Tracker & Roadmap',
       ctIssuesDesc: 'Report bugs, vote on upcoming capabilities, or share how your team uses ArchWeft with Claude Code, Cursor, and Antigravity.',
       ctIssuesLink: 'Open GitHub Issues →',
-      ctOrgTitle: 'ArchWeft on GitHub',
-      ctOrgDesc: 'Follow the ArchWeft organization for releases, desktop installers, MCP/CLI tooling, and open-source ecosystem updates.',
-      ctOrgLink: 'Visit github.com/archweft →',
+      ctOrgTitle: 'Downloads & Changelogs',
+      ctOrgDesc: 'Follow ArchWeft Releases for desktop installers, standalone MCP/CLI bundles, SHA-256 checksums, and version changelogs. Free for personal use.',
+      ctOrgLink: 'Browse Releases →',
       fbTypeLabel: 'Feedback Type',
       fbTypeFeature: 'Feature Request',
       fbTypeBug: 'Bug Report',
@@ -36,7 +37,7 @@
       fbCopyMd: 'Copy Markdown',
       fbSubmit: 'Submit via GitHub →',
       footerTagline: 'Structure as warp, views as weft — local-first architecture woven into Git.',
-      footerProductRepo: 'Product Repo',
+      footerIssues: 'Issues',
       footerReleases: 'Releases',
     },
     zh: {
@@ -56,9 +57,9 @@
       ctIssuesTitle: 'GitHub Issues 与路线图',
       ctIssuesDesc: '提交 Bug、参与需求讨论，或分享团队将 ArchWeft 接入 Claude Code / Cursor / Antigravity 的实践。',
       ctIssuesLink: '前往 GitHub Issues →',
-      ctOrgTitle: 'ArchWeft GitHub 组织',
-      ctOrgDesc: '关注 ArchWeft 官方组织，第一时间获取桌面端安装包、MCP / CLI 工具与生态更新。',
-      ctOrgLink: '访问 github.com/archweft →',
+      ctOrgTitle: '版本发布与下载',
+      ctOrgDesc: '关注 ArchWeft Releases 获取桌面安装包、单文件 MCP/CLI 工具、SHA-256 校验与更新日志。个人用户免费使用。',
+      ctOrgLink: '查看版本下载 →',
       fbTypeLabel: '留言类型',
       fbTypeFeature: '功能建议',
       fbTypeBug: '问题反馈',
@@ -73,8 +74,8 @@
       fbCopyMd: '复制 Markdown',
       fbSubmit: '前往 GitHub 提交 →',
       footerTagline: '经纬成构，让系统架构与代码共生。',
-      footerProductRepo: '产品代码仓',
-      footerReleases: '历史版本',
+      footerIssues: '问题反馈',
+      footerReleases: '版本下载',
     },
   };
 
@@ -89,7 +90,7 @@
   };
 
   function syncDemoLinks() {
-    const url = `./demo/?entry=canvas&lang=${currentLang}&theme=${currentTheme}`;
+    const url = `${DEMO_ORIGIN}/?entry=canvas&lang=${currentLang}&theme=${currentTheme}`;
     ['nav-demo-link', 'footer-demo-link'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.href = url;
@@ -179,7 +180,7 @@
       labels: payload.label,
     });
     window.open(
-      `https://github.com/clover-us/arch-workbench/issues/new?${params.toString()}`,
+      `https://github.com/archweft/releases/issues/new?${params.toString()}`,
       '_blank',
       'noopener,noreferrer',
     );
