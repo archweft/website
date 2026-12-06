@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B0E12"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#252C37" stroke-width="1.5"/>
+  <!-- Warp lines (vertical structure) -->
+  <path d="M22 14V50" stroke="#D6B47C" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M42 14V50" stroke="#D6B47C" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Weft lines (horizontal views, woven over/under) -->
+  <path d="M14 23H37M47 23H50" stroke="#76A9C4" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M14 41H17M27 41H50" stroke="#76A9C4" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Center intersection node -->
+  <circle cx="32" cy="32" r="3.5" fill="#F0EFEA"/>
+</svg>
