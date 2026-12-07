@@ -420,10 +420,9 @@ require (
     },
     ci: {
       code: `# .github/workflows/arch-pr-gate.yml
-- name: Validate .arch/ contract & fitness rules
+- name: Run ArchWeft PR Architecture Gate
   run: |
-    node arch-cli.mjs validate . --strict --canvas-lint
-    node arch-cli.mjs diff . --base origin/main --format markdown > arch-diff.md`,
+    node arch-cli.mjs pr-report . --base origin/main --canvas-lint --out ./arch-pr-report.md`,
       note: {
         en: 'Blocks hard contract errors, rule violations, and layout regressions directly in pull requests.',
         zh: '在 PR 流水线中自动阻断契约硬错误、架构规则违规与画布可读性退化，并生成语义级架构 Diff 评论。',
