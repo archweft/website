@@ -91,6 +91,7 @@
           <a class="docs-nav-link" href="#shortcuts" data-doc-i18n="toc4">4. Canvas &amp; Shortcuts</a>
           <a class="docs-nav-link" href="#mcp-server" data-doc-i18n="toc5">5. AI &amp; MCP Server</a>
           <a class="docs-nav-link" href="#cli-ci" data-doc-i18n="toc6">6. CLI &amp; CI PR Gate</a>
+          <a class="docs-nav-link" href="#cloud-sync" data-doc-i18n="toc7">7. Cloud Sync &amp; Teams</a>
         </nav>
       </aside>
 
@@ -210,6 +211,11 @@
                   <td><code>package.json</code>, <code>go.mod</code>, <code>pom.xml</code>, <code>pyproject.toml</code>, <code>requirements.txt</code></td>
                   <td data-doc-i18n="csRowManifest">Infers backend frameworks and DB/cache/MQ drivers while strictly skipping pure frontend or tooling manifests.</td>
                 </tr>
+                <tr>
+                  <td><strong>Source Code Scanner</strong></td>
+                  <td><code>*.java</code>, <code>*.ts</code>, <code>*.py</code>, <code>*.go</code></td>
+                  <td data-doc-i18n="csRowSource">Static regex/AST-light extraction of Spring Boot, NestJS, FastAPI, Go, and Express endpoints, downstream RPC/HTTP calls, and datastore access.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -327,15 +333,16 @@ node arch-cli.mjs validate . --strict --canvas-lint
 node arch-cli.mjs diff . --base origin/main --format markdown > arch-diff.md
 node arch-cli.mjs drift . --fail-on-drift
 
-# Pre-change brief, blast radius & RFC design doc bundle
+# Pre-change brief, blast radius, PR report & RFC design doc bundle
 node arch-cli.mjs brief svc_order .
 node arch-cli.mjs impact svc_order .
+node arch-cli.mjs pr-report . --base origin/main
 node arch-cli.mjs doc . -o ./arch-rfc" data-doc-i18n="copyBtn">Copy</button>
             </div>
             <pre><code># Initialize .arch/ skeleton in current repository
 node arch-cli.mjs init .
 
-# Scan repo assets (K8s, Compose, Prisma, OpenAPI, Proto, SQL, Manifests)
+# Scan repo assets (K8s, Compose, Prisma, OpenAPI, Proto, SQL, Source, Manifests)
 node arch-cli.mjs scan .
 node arch-cli.mjs review . --accept high
 
@@ -346,11 +353,26 @@ node arch-cli.mjs validate . --strict --canvas-lint
 node arch-cli.mjs diff . --base origin/main --format markdown &gt; arch-diff.md
 node arch-cli.mjs drift . --fail-on-drift
 
-# Pre-change brief, blast radius &amp; RFC design doc bundle
+# Pre-change brief, blast radius, PR report &amp; RFC design doc bundle
 node arch-cli.mjs brief svc_order .
 node arch-cli.mjs impact svc_order .
+node arch-cli.mjs pr-report . --base origin/main
 node arch-cli.mjs doc . -o ./arch-rfc</code></pre>
           </div>
+        </section>
+
+        <!-- 7. Cloud Sync, Teams & Self-Hosted Node -->
+        <section class="doc-section" id="cloud-sync">
+          <h2 data-doc-i18n="s7Title">7. Cloud Sync, Team Collaboration &amp; Self-Hosted Node</h2>
+          <p data-doc-i18n="s7Intro">
+            ArchWeft stays 100% local-first by default, with optional cloud sync and team collaboration when you sign in via GitHub OAuth or Email.
+          </p>
+          <ul class="doc-list">
+            <li data-doc-i18n-html="s7Li1"><strong>Account &amp; Profile:</strong> Sign in with GitHub (supports multi-account selection) or Email OTP/password. Sessions renew automatically over a 30-day rolling window, and you can customize your circular avatar and display name anytime from the top-right account menu.</li>
+            <li data-doc-i18n-html="s7Li2"><strong>Team Workspaces &amp; RBAC:</strong> Create organizations, invite teammates with scoped roles (<code>owner</code> / <code>editor</code> / <code>viewer</code>), and push workspaces with optimistic revision locking (409 conflict diff).</li>
+            <li data-doc-i18n-html="s7Li3"><strong>Revisions, Comments &amp; Read-Only Shares:</strong> Browse cloud revision history with visual canvas diff and one-click non-destructive rollback, discuss nodes via threaded review comments, or publish read-only share links (pinned to a revision or live-tracking).</li>
+            <li data-doc-i18n-html="s7Li4"><strong>Self-Hosted BYO Sync Node (RS256 JWKS):</strong> Configure a custom sync endpoint in <code>Settings → Workspace &amp; Storage</code>. Your self-hosted node verifies Official Auth tokens via <code>AUTH_JWKS_URL=https://cloud.archweft.com/.well-known/jwks.json</code> with zero shared secret.</li>
+          </ul>
           <div class="doc-callout" data-doc-i18n-html="s6NeedHelp">
             Need help or want to request a new importer / rule type? <a href="./contact.html" style="color: var(--sky); font-weight: 600;">Leave us feedback →</a>
           </div>
